@@ -32,5 +32,5 @@ calcOutput("FAOmassbalance")
 \code{\link[mrfaocore:calcFAOmassbalance_pre]{mrfaocore::calcFAOmassbalance_pre()}}
 }
 \author{
-Benjamin Leon Bodirsky, Xiaoxi Wang, David Chen
+Benjamin Leon Bodirsky, Xiaoxi Wang, David Chen, Florian Humpenoeder
 }

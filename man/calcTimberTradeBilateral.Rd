@@ -25,5 +25,5 @@ calcOutput("TimberTradeBilateral")
 \code{\link[mrfaocore:calcFAOmassbalance_pre]{mrfaocore::calcFAOmassbalance_pre()}}
 }
 \author{
-David M Chen
+David M Chen, Florian Humpenoeder
 }
