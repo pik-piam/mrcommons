@@ -102,5 +102,6 @@ calcAWMSconfShr <- function(rev = "0.1") {
               description = paste("share of excreted nitrogen within stables excreted in",
                                   "which animal waste management systems"),
               min = 0,
-              max = 1))
+              max = 1,
+              aggregationArguments = list(zeroWeight = "fix")))
 }
