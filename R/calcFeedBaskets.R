@@ -85,7 +85,8 @@ calcFeedBaskets <- function(non_eaten_food = FALSE, # nolint
                 weight = weightKLI,
                 unit = "tDM per tDM",
                 min = 0,
-                description = "Detailed feed requirements in DM per DM products generated for 5 livestock commodities"))
+                description = "Detailed feed requirements in DM per DM products generated for 5 livestock commodities",
+                aggregationArguments = list(zeroWeight = "fix")))
 
   } else {
 
@@ -316,6 +317,7 @@ calcFeedBaskets <- function(non_eaten_food = FALSE, # nolint
                 unit = "1",
                 min = 0,
                 description = "Detailed feed requirements in DM per DM products
-                               generated for 5 livestock commodities"))
+                               generated for 5 livestock commodities",
+                aggregationArguments = list(zeroWeight = "fix")))
   }
 }
