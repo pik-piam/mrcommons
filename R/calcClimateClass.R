@@ -21,11 +21,8 @@
 calcClimateClass <- function(datasource = "koeppen") {
 
   if (datasource == "koeppen") {
-
-    x      <- readSource("Koeppen", subtype = "cellular", convert = "onlycorrect")
-
+    x <- readSource("Koeppen", subtype = "cellular", convert = "onlycorrect")
   } else if (grepl("ipcc", datasource)) {
-
     x <- readSource("IPCCClimate", convert = "onlycorrect")
     getNames(x) <- gsub(" ", "_", tolower(getNames(x)))
 
@@ -35,9 +32,8 @@ calcClimateClass <- function(datasource = "koeppen") {
       x           <- toolAggregate(x, reduceIPCC, from = "ipcc",
                                    to = datasource, dim = 3, partrel = TRUE)
     }
-
   } else {
-    stop("Source inc calcClimateClass unkown.")
+    stop("Source in calcClimateClass unkown.")
   }
 
   weight <- calcOutput("LandArea", aggregate = FALSE)

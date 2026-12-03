@@ -26,7 +26,10 @@ calcFAOYield <- function(physical = TRUE, attributes = "dm", irrigation = FALSE,
 
 
   faoyears   <- intersect(getYears(production), getYears(area))
-  yield      <- collapseNames(production[, faoyears, ]) / area[, faoyears, ]
+
+  yield      <- ifelse(area[, faoyears, ] > 1e-6,
+                        collapseNames(production[, faoyears, ]) / area[, faoyears, ],
+                       NA)
   yield[yield == Inf | yield == -Inf | is.nan(yield) | yield == 0] <- NA
 
   # If cut!=FALSE, cut yields at 'cut'-percentile and hold constant from there on
@@ -56,8 +59,8 @@ calcFAOYield <- function(physical = TRUE, attributes = "dm", irrigation = FALSE,
   yield[na] <- low[na]
 
   if (!is.null(average)) {
-    area    <- toolTimeAverage(area, average)
-    yield   <- toolTimeAverage(yield, average)
+    area    <- madrat::toolTimeAverage(area, average)
+    yield   <- madrat::toolTimeAverage(yield, average)
   }
 
   cyears <- intersect(getYears(yield), getYears(area))
