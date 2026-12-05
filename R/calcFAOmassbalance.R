@@ -11,7 +11,7 @@
 #' or "join2010" which joins them at 2010
 #' @param yearly whether to calculate yearly data or only magpie 5year timesteps
 #' @return List of magpie objects with results on country level, weight on country level, unit and description.
-#' @author Benjamin Leon Bodirsky, Xiaoxi Wang, David Chen
+#' @author Benjamin Leon Bodirsky, Xiaoxi Wang, David Chen, Florian Humpenoeder
 #' @seealso
 #' [mrfaocore::calcFAOmassbalance_pre()]
 #' @examples
@@ -81,17 +81,13 @@ calcFAOmassbalance <- function(version = "join2010", yearly = FALSE) {
   mb3 <- mbind(mb2[, cyears, ], feed[, cyears, ])
 
   forest <- calcOutput("TimberDemand", aggregate = FALSE)
-  # quick fix, make 2020 same as 2019
-  forest2020 <- forest[, 2019, ]
-  forest2020 <- setYears(forest2020, 2020)
-  forest <- mbind(forest, forest2020)
-  # Convert m3 to tDM using IPCC climate-region wood density (tDM per m3)
+  # FAO data ending before 2020: use 2019 for 2020
+  if (!2020 %in% getYears(forest, as.integer = TRUE)) {
+    forest <- mbind(forest, setYears(forest[, 2019, ], 2020))
+  }
+  # Convert m3 to tDM using IPCC climate-region wood density (tDM per m3);
+  # FAO wood fuel is already solid m3 under bark (JFSQ definition), so no stacking factor
   woodDensity <- calcOutput("WoodDensity", aggregate = FALSE)
-  # FAO woodfuel stacking correction: FAO woodfuel statistics are widely reported
-  # in stacked m3 (stere) rather than solid m3, overstating volumes by ~35%.
-  # Standard stacking factor: 1 stere = 0.65 solid m3.
-  # Sources: FAO (2004) UWET Section 5.1.3; FAO/ITTO/UNECE (2020) Table 2.2.
-  forest[, , "Wood fuel"] <- forest[, , "Wood fuel"] * 0.65
   mb3[, , getNames(mb3[, , paste0("wood.",
                                   getNames(forest, dim = 2),
                                   ".dm")])] <- forest[, intersect(getYears(mb3),
