@@ -11,12 +11,13 @@ calcGrowingStockFRA(
 )
 }
 \arguments{
-\item{category}{FRA category: "plantation", "other_planted" or "nat_reg". Several categories give one item
-per category.}
+\item{category}{FRA category: "plantation", "other_planted", "nat_reg", "planted" (all planted forest) or
+"forest" (all forest). Several categories give one item per category.}
 
-\item{indicator}{"per_ha" (m3/ha, area-weighted), "total" (Mm3, absolute) or "measured" (1 where the per-ha
-series of the category is the country's own entry and changes over the reporting years; weight: the 2020 area
-of the countries with a value).}
+\item{indicator}{"per_ha" (m3/ha, area-weighted), "total" (Mm3, absolute; reported totals unless the per-ha
+value was trended or the total is blank) or "measured" (plantation and other planted forest only: 1 where the
+per-ha series of the category is the country's own entry and changes over the reporting years; weight: the
+2020 area of the countries with a value).}
 
 \item{years}{Years, interpolated between the FRA years (NULL: the FRA years; not used by "measured").}
 }
@@ -30,7 +31,8 @@ other planted forest) or the whole-forest growing stock (naturally regenerating 
 The weight is the category area; a country still without a value gets no weight.
 Totals of such countries are 0.
 The FRA reader fills unreported years of a series with the mean of its reported years. Leading years filled
-that way get the linear trend from the first reported year to 2020 (where that trend is positive).
+that way get the linear trend from the first reported year to 2020, or to 2025 if that first year is 2020
+(where that trend is positive).
 }
 \examples{
 \dontrun{

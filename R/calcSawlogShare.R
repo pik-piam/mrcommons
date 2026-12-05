@@ -25,5 +25,5 @@ calcSawlogShare <- function() {
   irw <- toolHoldConstant(irw, tAll)
   return(list(x = share, weight = irw + 1e-10, unit = "1", min = 0, max = 1,
               description = paste("Share of sawlogs and veneer logs in FAO industrial roundwood production,",
-                                  "held after the last FAO year")))
+                                  "held after the last five-year FAO step")))
 }

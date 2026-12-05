@@ -30,6 +30,7 @@ calcTimberDemand <- function() {
   elements <- gsub("Import_quantity_(t)", "import_m3", elements, fixed = TRUE)
   elements <- gsub("Export_quantity_(t)", "export_m3", elements, fixed = TRUE)
   getNames(x, dim = 2) <- elements
+  stopifnot(!anyDuplicated(getNames(x)))
   lastYear <- max(getYears(x, as.integer = TRUE))
 
   ## Remove distinction between coniferous and non-coniferous part
